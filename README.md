@@ -2,6 +2,11 @@
 
 Codagrams renders Mermaid code blocks directly inside your editor, so diagrams stay next to the text you write.
 
+## Marketplace
+
+[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=jademind.codagrams)
+[Install from Open VSX](https://open-vsx.org/extension/JadeMind/codagrams)
+
 ## Why Codagrams
 
 - Works in your normal writing flow without switching to a separate preview.
