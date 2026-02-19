@@ -1,0 +1,3 @@
+- Der Cache-Key für Mermaid-Blöcke MUST aus Diagramm-Content und Render-Konfigurationsversion gebildet werden, damit Cache-Wiederverwendung und Invalidation deterministisch bleiben.
+- Die Extension MUST `mmdc` ausschließlich aus dem extension-lokalen `node_modules` ausführen und MUST NOT eine globale Mermaid-Installation voraussetzen.
+- Die Render-Pipeline MUST pro Dokument Hash-basierte Wiederverwendung von bereits bekannten Assets nutzen und MUST nur Cache-Misses tatsächlich neu rendern.

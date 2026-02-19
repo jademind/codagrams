@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-test/
+.vscode-test/
+.tmp/
+*.vsix
+prd.md
+plan.md
+AGENTS.md
+MEMORY.md
+.DS_Store

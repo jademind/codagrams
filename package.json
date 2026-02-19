@@ -1,0 +1,100 @@
+{
+  "name": "codagrams",
+  "displayName": "Codagrams",
+  "icon": "assets/icon.png",
+  "description": "Inline Mermaid renderer for your Code Editor",
+  "version": "0.0.20",
+  "publisher": "JadeMind",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Productivity",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codagrams.showLogs",
+        "title": "Codagrams: Show Logs"
+      },
+      {
+        "command": "codagrams.toggleDiagrams",
+        "title": "Codagrams: Toggle Diagrams"
+      },
+      {
+        "command": "codagrams.showDiagrams",
+        "title": "Codagrams: Show Diagrams"
+      },
+      {
+        "command": "codagrams.hideDiagrams",
+        "title": "Codagrams: Hide Diagrams"
+      }
+    ],
+    "configuration": {
+      "title": "Codagrams",
+      "properties": {
+        "codagrams.renderFormat": {
+          "type": "string",
+          "enum": [
+            "svg",
+            "png"
+          ],
+          "default": "svg",
+          "description": "Rendering format for Mermaid diagrams (requires window reload)."
+        },
+        "codagrams.imageWidth": {
+          "type": "number",
+          "default": 700,
+          "minimum": 200,
+          "maximum": 2400,
+          "description": "Target width in pixels for inline Mermaid diagrams (requires window reload)."
+        },
+        "codagrams.showDiagrams": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline diagram decorations in the editor."
+        },
+        "codagrams.debugLogs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable extensive debug logging in the Codagrams output channel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist dist-test .tmp",
+    "build": "npm run clean && tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test:unit": "vitest run",
+    "test:extension": "node ./dist-test/test/extension/runTest.js",
+    "verify": "npm run build && npm run test:unit && npm run test:extension",
+    "package": "npm run build && npx @vscode/vsce package --allow-missing-repository --no-rewrite-relative-links",
+    "package:ls": "npx @vscode/vsce ls"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.12.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.25.0",
+    "@typescript-eslint/parser": "^8.25.0",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.21.0",
+    "mocha": "^11.1.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8",
+    "@vscode/vsce": "^3.2.2"
+  }
+}

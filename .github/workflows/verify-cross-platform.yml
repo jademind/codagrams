@@ -1,0 +1,39 @@
+name: Cross-Platform Verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - ubuntu-latest
+          - windows-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify on Linux (headless)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm run verify
+
+      - name: Verify on macOS/Windows
+        if: runner.os != 'Linux'
+        run: npm run verify
