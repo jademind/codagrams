@@ -6,6 +6,10 @@
   "version": "0.0.20",
   "publisher": "JadeMind",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jademind/codagrams"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
